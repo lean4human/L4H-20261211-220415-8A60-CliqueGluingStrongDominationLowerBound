@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-220415-8A60-CliqueGluingStrongDominationLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Must the following inequality hold for every clique gluing described below?\n\n$$\\gamma_{\\mathrm{st}}(G)\\ge \\gamma_{\\mathrm{st}}(G_1)+\\gamma_{\\mathrm{st}}(G_2)-1-\\Sigma_{X,Y}.$$",
+          "title": "A lower bound for strong domination under clique gluing",
+          "value": "The inequality controls the loss of strong domination number under clique gluing by the combined number of incidences with external neighbors of the two cliques."
+        },
+        "zh": {
+          "statement": "对下述任意团粘合，以下不等式是否总成立？\n\n$$\\gamma_{\\mathrm{st}}(G)\\ge \\gamma_{\\mathrm{st}}(G_1)+\\gamma_{\\mathrm{st}}(G_2)-1-\\Sigma_{X,Y}.$$",
+          "title": "团粘合下的强支配数下界",
+          "value": "该不等式用两侧团顶点与团外邻点的关联次数之和，控制团粘合造成的强支配数损失。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Saeid Alikhani",
+          "Nima Ghanbari",
+          "Michael A. Henning"
+        ],
+        "locator": "Quaestiones Mathematicae, Page 202, Problem One, Equation Four",
+        "path": "README.md",
+        "prior_credit": "Alikhani, Ghanbari and Henning pose the general inequality in Problem One and establish the edge-gluing case in Theorem Three of the journal article.",
+        "revision": "ee0c82d831eaba778d850d33f987285a19939805",
+        "sha256": "8158572567aaeb7c1d03d5e96a598509e2e59d91bedc11f9b664254f9f76b8d7"
+      },
+      "state": "preparing",
+      "target_digest": "3c19934500e7d9a1fa1a39213bbba1af173f9c4865f518083f89adaa0edef786"
+    }
+  }
 }
