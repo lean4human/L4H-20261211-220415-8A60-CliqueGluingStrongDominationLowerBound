@@ -24,6 +24,30 @@
           "value": "该不等式用两侧团顶点与团外邻点的关联次数之和，控制团粘合造成的强支配数损失。"
         }
       },
+      "review": {
+        "boundary_cases": "The theorem includes edge gluing and the minimum admissible factor order. An empty individual external neighborhood has zero cardinality, and the degree comparison permits equality.",
+        "correspondence": {
+          "conclusion": "The glued strong domination number is at least the sum of the factor strong domination numbers minus one and minus the total external incidence count.",
+          "correspondence": "Finite vertex types encode the factors, indexed embeddings encode the matching, and comparing the signed expression to the glued graph number gives Equation Four.",
+          "definitions": "The target uses the degree based domination predicate, its attained minimum cardinality, the identified graph, external neighbor sets on each side, and their incidence sum.",
+          "hypotheses": "Every clique size of at least two, both finite connected simple graphs of order at least that size plus one, and all enumerated cliques in the corresponding graphs.",
+          "reviewer": "site-review-RCfGng1qIyKVUsDmX79smnQzqlMa4U3yRw4lAb7F86s",
+          "scope": "The target settles the explicitly posed validity subquestion. The preceding best possible bound request and the subsequent tightness discussion are recorded at their own journal locations.",
+          "source_statement": "Page 202 of the journal article asks, in the final sentence of Problem One, whether Equation Four always holds for the described clique gluing."
+        },
+        "dependencies": "The frozen file imports Mathlib and contains the graph and domination definitions it uses. The separately pinned Trureturing result is the cited positive proof and matches the target definitions and binder order.",
+        "domains": "The clique size and cardinalities are natural numbers. The final inequality uses integers. The graph carriers are finite and the gluing uses an indexed identification.",
+        "evidence": {
+          "audit_sha256": "1569561edb485ba39cc39497c150093297283bbb838d5556bf576baf4a123958",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0eb716800183831c6364f19f68ca473ce28e6f359f9812b3b249c51ba37df284"
+        },
+        "nonvacuity": "For every allowed clique size take two complete simple graphs on one extra vertex. Each graph is connected and admits the required indexed clique. The full vertex set witnesses a feasible strong dominating set in every graph considered.",
+        "preparer": "site-publication-ee0c82d831eaba778d850d33f987285a19939805",
+        "reviewer": "site-review-RCfGng1qIyKVUsDmX79smnQzqlMa4U3yRw4lAb7F86s",
+        "source_sha256": "8158572567aaeb7c1d03d5e96a598509e2e59d91bedc11f9b664254f9f76b8d7",
+        "target_digest": "3c19934500e7d9a1fa1a39213bbba1af173f9c4865f518083f89adaa0edef786"
+      },
       "source": {
         "authors": [
           "Saeid Alikhani",
@@ -36,7 +60,7 @@
         "revision": "ee0c82d831eaba778d850d33f987285a19939805",
         "sha256": "8158572567aaeb7c1d03d5e96a598509e2e59d91bedc11f9b664254f9f76b8d7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3c19934500e7d9a1fa1a39213bbba1af173f9c4865f518083f89adaa0edef786"
     }
   }
