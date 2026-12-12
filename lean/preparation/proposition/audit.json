@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Size two is included and corresponds to gluing along edges as in the journal Theorem Three.",
+      "clause": "clique-size",
+      "conclusion": "Equation Four is asserted for every admissible choice under this size quantifier.",
+      "definitions": "A natural number represents each integer at least two, and the corresponding index set has exactly that size.",
+      "dependencies": "The binder and comparison use the natural numbers and order from Mathlib.",
+      "hypotheses": "The guard precedes the factor graph binders and places no upper bound on the clique size.",
+      "nonvacuity": "For each allowed size, a complete graph on one extra vertex has a clique of the required size.",
+      "quantifiers": "The outer binder ranges over every natural clique size subject to the lower bound of two.",
+      "scope_and_credit": "Alikhani, Ghanbari and Henning require this range in Problem One on page 202.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at the minimum factor order is permitted on each side, and both selected cliques are proper.",
+      "clause": "factor-graphs",
+      "conclusion": "The proposed bound applies to every pair of such factors with an admissible choice of cliques and matching.",
+      "definitions": "Fintype specifies finite carriers, SimpleGraph gives symmetric loopless edge relations, and Fintype.card counts vertices.",
+      "dependencies": "The target uses Mathlib finite carriers, decidable equality, graph connectedness and finite cardinality.",
+      "hypotheses": "Both graphs are connected and each separately has order at least the clique size plus one.",
+      "nonvacuity": "The complete graph on one more vertex than the clique size can serve as either factor.",
+      "quantifiers": "Both vertex types and both factor graphs are quantified independently for each clique size.",
+      "scope_and_credit": "The connectedness and two order hypotheses come from the original authors on journal page 202.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the clique size is two, each enumeration selects the two distinct endpoints of a factor edge.",
+      "clause": "enumerated-cliques",
+      "conclusion": "The bound holds for each matching prescribed by the two enumerations.",
+      "definitions": "Each embedding has domain Fin r and distinct images, and the clique predicate is applied to the corresponding range.",
+      "dependencies": "Embeddings, their ranges and the clique predicate use Mathlib definitions.",
+      "hypotheses": "Each range must be a clique in its own factor graph and has the chosen cardinality by injectivity.",
+      "nonvacuity": "In complete graphs of the minimum permitted order, any distinct list of the required size gives a valid clique.",
+      "quantifiers": "The embeddings enumerate every possible ordered choice on either side, hence permit every pairing of the chosen cliques.",
+      "scope_and_credit": "The two named cliques and their enumerations are specified by the original authors in Problem One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Edges present in both clique images appear once in the simple relation, also for the shared edge at clique size two.",
+      "clause": "gluing",
+      "conclusion": "The graph whose strong domination number is bounded is the glued graph with this prescribed matching.",
+      "definitions": "The glued carrier retains the left vertices and the right vertices outside the clique. The right embedding sends each selected right vertex to its matched left vertex, and the edges are the simple union of the two edge images.",
+      "dependencies": "The definition uses the inverse on the range of the right embedding, sum and subtype carriers, and Mathlib SimpleGraph.fromRel.",
+      "hypotheses": "Injectivity of each enumeration gives a unique match. The clique conditions ensure that both factor images include the same edges among the identified vertices.",
+      "nonvacuity": "Both factor images exist for every admissible instance, and proper cliques leave an exterior vertex on each side.",
+      "quantifiers": "For every chosen pair of enumerations the construction joins exactly the two vertices at each common index.",
+      "scope_and_credit": "Section One defines arbitrary clique identification, and Problem One fixes each identification by the shared index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An individual clique vertex can have an empty external neighbor set under the stated hypotheses.",
+      "clause": "external-neighbors",
+      "conclusion": "The two families supply the cardinalities in the incidence correction of the lower bound.",
+      "definitions": "The left neighbor finset drops the left clique range. Applying the same definition to the right graph and right embedding gives the right external neighbor set.",
+      "dependencies": "The implementation uses Mathlib neighborFinset, the enumerated clique finset and finite set difference.",
+      "hypotheses": "The neighbors are taken in their respective factor graphs before gluing and omit the entire selected clique on that side.",
+      "nonvacuity": "In either complete factor with one extra vertex, each selected clique vertex has that extra vertex as an external neighbor.",
+      "quantifiers": "Each index contributes a neighbor set on each side, with the same finite index range on both sides.",
+      "scope_and_credit": "Problem One defines the external neighbor sets with these exact two factor graphs and clique ranges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty individual neighbor set contributes zero, and repeated neighbors across indices are counted separately.",
+      "clause": "external-incidence-sum",
+      "conclusion": "The sum enters Equation Four as a quantity subtracted once from the sum of factor strong domination numbers along with one unit.",
+      "definitions": "The correction is the sum of the cardinalities of both families. A neighbor shared among clique vertices contributes at each incidence.",
+      "dependencies": "The natural number sums use finite index sums and Finset.card. The bound coerces the result to an integer.",
+      "hypotheses": "The input sets are the factor neighbor sets outside their selected cliques, and the factors are finite.",
+      "nonvacuity": "In two complete factors of minimum order the correction is twice the clique size, with one incidence per index on each side.",
+      "quantifiers": "Each of the two sums includes every clique index exactly once.",
+      "scope_and_credit": "The incidence sum is exactly the one defined in the journal Problem One by Alikhani, Ghanbari and Henning.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal degrees satisfy the comparison. The full vertex set satisfies the condition because there is no outside vertex.",
+      "clause": "strong-domination",
+      "conclusion": "The same strong domination predicate is used for each factor and the glued graph when computing their numbers.",
+      "definitions": "The witness belongs to the selected finite set and has degree at least the outside vertex degree in the same graph.",
+      "dependencies": "The implementation uses Mathlib adjacency, graph degree and finite set membership.",
+      "hypotheses": "The definition uses a finite simple graph and finite selected subset. Connectedness is imposed separately on the factors in the target.",
+      "nonvacuity": "In a complete graph any singleton works, since it is adjacent to every outside vertex and all degrees are equal.",
+      "quantifiers": "For each vertex outside the selected set there must exist an adjacent vertex inside it, with the choice allowed to depend on the outside vertex.",
+      "scope_and_credit": "The wording agrees with the definition in the abstract on journal page 195.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the graph has any vertices, the empty set fails the strong domination condition. Every graph has the full vertex set as a witness.",
+      "clause": "minimum-cardinality",
+      "conclusion": "The inequality uses this minimum as the invariant of each factor and of their gluing.",
+      "definitions": "The value is the infimum in the natural numbers of exactly the feasible cardinalities. The full vertex set supplies a feasible cardinality, so the infimum is attained.",
+      "dependencies": "The definition uses the natural number infimum, Finset.card and the local strong domination predicate.",
+      "hypotheses": "The graph is finite, and the same condition on adjacency and degree is used for all candidate sets.",
+      "nonvacuity": "Nonempty feasible sizes are guaranteed even when many vertex subsets fail the degree condition.",
+      "quantifiers": "The feasible natural cardinalities come from all finite strong dominating sets of the graph in question.",
+      "scope_and_credit": "The original authors give the same minimum cardinality convention in the journal abstract.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The edge case is included. If the numerical lower bound is negative, it is still read as an integer, with the graph number nonnegative.",
+      "clause": "equation-four",
+      "conclusion": "The integer expression on the left of the Lean comparison is the sum of the two factor numbers minus one and minus the incidence sum. The right side is the glued graph number, which gives the direction printed in Equation Four.",
+      "definitions": "The terms are the two factor strong domination numbers, the incidence sum and the strong domination number of the prescribed gluing.",
+      "dependencies": "The target uses the local definitions over Mathlib and integer coercions for the signed bound. Its exported proposition unfolds to this target.",
+      "hypotheses": "The bound uses both connectedness guards, both order guards and both clique guards after the clique size guard.",
+      "nonvacuity": "For every allowed size, the two complete factors of order one greater with any enumerated cliques instantiate the proposition.",
+      "quantifiers": "The inequality is universal over the clique size, both factors, and both indexed clique embeddings under the preceding guards.",
+      "scope_and_credit": "The original authors explicitly ask whether Equation Four holds in Problem One. The fixed Trureturing result answers that same universal question affirmatively.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0eb716800183831c6364f19f68ca473ce28e6f359f9812b3b249c51ba37df284",
+  "repository": "lean4human/L4H-20261211-220415-8A60-CliqueGluingStrongDominationLowerBound",
+  "reviewer_operation": "site-review-RCfGng1qIyKVUsDmX79smnQzqlMa4U3yRw4lAb7F86s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The journal abstract and Section One give the domination and gluing conventions. Journal page 202 supplies the two connectedness and order conditions, the permitted clique sizes, the enumerated matching, both external neighbor sets, their summed cardinalities and the signed inequality. Its final interrogative independently asks for the validity of Equation Four, which is the complete proposition reviewed here. The preceding request for a best possible bound and the following tightness discussion have their own source locations.",
+  "source_digest": "8158572567aaeb7c1d03d5e96a598509e2e59d91bedc11f9b664254f9f76b8d7",
+  "target_id": "proposition"
+}

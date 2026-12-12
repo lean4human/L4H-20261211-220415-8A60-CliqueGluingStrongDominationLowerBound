@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $r\\ge 2$ be an integer. Let $G_1$ and $G_2$ be finite connected simple graphs, each on at least $r+1$ vertices",
+      "id": "clique-size",
+      "lean_fragment": "  ∀ (r : ℕ), 2 ≤ r →\n    ∀ (V1 V2 : Type) [Fintype V1] [DecidableEq V1] [Fintype V2] [DecidableEq V2]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $r\\ge 2$ be an integer. Let $G_1$ and $G_2$ be finite connected simple graphs, each on at least $r+1$ vertices",
+      "id": "factor-graphs",
+      "lean_fragment": "    ∀ (V1 V2 : Type) [Fintype V1] [DecidableEq V1] [Fintype V2] [DecidableEq V2]\n      (G1 : SimpleGraph V1) (G2 : SimpleGraph V2) (A : Fin r ↪ V1) (B : Fin r ↪ V2),\n      G1.Connected → G2.Connected → r + 1 ≤ Fintype.card V1 → r + 1 ≤ Fintype.card V2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with enumerated cliques $A=\\{u_1,\\ldots,u_r\\}$ and $B=\\{v_1,\\ldots,v_r\\}$, respectively.",
+      "id": "enumerated-cliques",
+      "lean_fragment": "      (G1 : SimpleGraph V1) (G2 : SimpleGraph V2) (A : Fin r ↪ V1) (B : Fin r ↪ V2),\n      G1.Connected → G2.Connected → r + 1 ≤ Fintype.card V1 → r + 1 ≤ Fintype.card V2 →\n      G1.IsClique (Set.range A) → G2.IsClique (Set.range B) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Form $G$ from their disjoint union by identifying $u_i$ with $v_i$ for each $i=1,\\ldots,r$ and retaining the edges of both factors as simple edges.",
+      "id": "gluing",
+      "lean_fragment": "noncomputable def CliqueGluingStrongDominationLowerBound.embedRight\n    {r : ℕ} {V1 V2 : Type*} [DecidableEq V2] (A : Fin r ↪ V1) (B : Fin r ↪ V2)\n    (w : V2) : (V1 ⊕ {w : V2 // w ∉ Set.range B}) :=\n  if h : w ∈ Set.range B then .inl (A (B.invOfMemRange ⟨w, h⟩)) else .inr ⟨w, h⟩\n\nnoncomputable def CliqueGluingStrongDominationLowerBound.glue\n    {r : ℕ} {V1 V2 : Type*} [DecidableEq V2] (G1 : SimpleGraph V1) (G2 : SimpleGraph V2)\n    (A : Fin r ↪ V1) (B : Fin r ↪ V2) : SimpleGraph ((V1 ⊕ {w : V2 // w ∉ Set.range B})) :=\n  SimpleGraph.fromRel fun p q =>\n    (∃ a b, p = .inl a ∧ q = .inl b ∧ G1.Adj a b) ∨\n      (∃ a b, p = CliqueGluingStrongDominationLowerBound.embedRight A B a ∧\n        q = CliqueGluingStrongDominationLowerBound.embedRight A B b ∧ G2.Adj a b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $N_H(x)$ for the set of neighbors of $x$ in a graph $H$. Set $X_i=N_{G_1}(u_i)\\setminus A$ and $Y_i=N_{G_2}(v_i)\\setminus B$",
+      "id": "external-neighbors",
+      "lean_fragment": "def CliqueGluingStrongDominationLowerBound.X\n    {r : ℕ} {V1 : Type*} [Fintype V1] [DecidableEq V1] (G1 : SimpleGraph V1) [DecidableRel G1.Adj]\n    (A : Fin r ↪ V1) (i : Fin r) : Finset V1 :=\n  G1.neighborFinset (A i) \\ univ.map A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\Sigma_{X,Y}=\\sum_{i=1}^{r}|X_i|+\\sum_{i=1}^{r}|Y_i|.$$",
+      "id": "external-incidence-sum",
+      "lean_fragment": "def CliqueGluingStrongDominationLowerBound.sigmaXY\n    {r : ℕ} {V1 V2 : Type*} [Fintype V1] [DecidableEq V1] [Fintype V2] [DecidableEq V2]\n    (G1 : SimpleGraph V1) [DecidableRel G1.Adj] (G2 : SimpleGraph V2) [DecidableRel G2.Adj]\n    (A : Fin r ↪ V1) (B : Fin r ↪ V2) : ℕ :=\n  ∑ i, (CliqueGluingStrongDominationLowerBound.X G1 A i).card +\n    ∑ i, (CliqueGluingStrongDominationLowerBound.X G2 B i).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A vertex set $D$ in $H$ is strongly dominating if every vertex $x\\in V(H)\\setminus D$ has a neighbor $y\\in D$ with $\\deg_H(x)\\le \\deg_H(y)$.",
+      "id": "strong-domination",
+      "lean_fragment": "def CliqueGluingStrongDominationLowerBound.IsStrongDominatingSet\n    {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (D : Finset V) : Prop :=\n  ∀ x, x ∉ D → ∃ y ∈ D, G.Adj x y ∧ G.degree x ≤ G.degree y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\gamma_{\\mathrm{st}}(H)$ for the minimum size of a strong dominating set in $H$.",
+      "id": "minimum-cardinality",
+      "lean_fragment": "noncomputable def CliqueGluingStrongDominationLowerBound.strongDominationNumber\n    {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] : ℕ :=\n  sInf {k | ∃ D : Finset V,\n    CliqueGluingStrongDominationLowerBound.IsStrongDominatingSet G D ∧ D.card = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must the following inequality hold for every clique gluing described below?\n\n$$\\gamma_{\\mathrm{st}}(G)\\ge \\gamma_{\\mathrm{st}}(G_1)+\\gamma_{\\mathrm{st}}(G_2)-1-\\Sigma_{X,Y}.$$",
+      "id": "equation-four",
+      "lean_fragment": "      (CliqueGluingStrongDominationLowerBound.strongDominationNumber G1 : ℤ) +\n          CliqueGluingStrongDominationLowerBound.strongDominationNumber G2 -\n          1 - CliqueGluingStrongDominationLowerBound.sigmaXY G1 G2 A B ≤\n        CliqueGluingStrongDominationLowerBound.strongDominationNumber\n          (CliqueGluingStrongDominationLowerBound.glue G1 G2 A B)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ee0c82d831eaba778d850d33f987285a19939805",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the universal validity of Equation Four for every admissible clique size, finite connected simple factor pair and prescribed matching of the two enumerated cliques.",
+      "credit": "Saeid Alikhani, Nima Ghanbari and Michael A. Henning posed Equation Four in Problem One of their journal article and proved the edge gluing case in Theorem Three. The cited Trureturing theorem proves the general inequality.",
+      "motivation": "Identifying clique vertices can change their degrees and hence which neighbors they can strongly dominate. Problem One asks whether the combined external neighbor incidences and one further unit bound the fall from the sum of the two factor strong domination numbers.",
+      "statement": "Must the following inequality hold for every clique gluing described below?\n\n$$\\gamma_{\\mathrm{st}}(G)\\ge \\gamma_{\\mathrm{st}}(G_1)+\\gamma_{\\mathrm{st}}(G_2)-1-\\Sigma_{X,Y}.$$",
+      "title": "A lower bound for strong domination under clique gluing"
+    },
+    "zh": {
+      "contribution": "冻结命题表达期刊式四的普遍成立性，覆盖所有允许的团大小、有限连通简单因子图及两个编号团之间指定的顶点配对。",
+      "credit": "赛义德·阿利哈尼、尼马·甘巴里和迈克尔·亨宁在期刊论文问题一提出式四，并在定理三证明沿边粘合的情形。所引 Trureturing 定理给出一般情形的证明。",
+      "motivation": "识别团顶点可能改变它们的度数，从而改变它们能强支配哪些邻点。原文问题一问，两侧团顶点与团外邻点的关联次数之和再加一，是否总能控制粘合图强支配数相对两因子强支配数之和的减少量。",
+      "statement": "对下述任意团粘合，以下不等式是否总成立？\n\n$$\\gamma_{\\mathrm{st}}(G)\\ge \\gamma_{\\mathrm{st}}(G_1)+\\gamma_{\\mathrm{st}}(G_2)-1-\\Sigma_{X,Y}.$$",
+      "title": "团粘合下的强支配数下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-220415-8A60-CliqueGluingStrongDominationLowerBound",
+  "review_scope": {
+    "boundary_cases": "The theorem includes edge gluing and the minimum admissible factor order. An empty individual external neighborhood has zero cardinality, and the degree comparison permits equality.",
+    "correspondence": {
+      "conclusion": "The glued strong domination number is at least the sum of the factor strong domination numbers minus one and minus the total external incidence count.",
+      "correspondence": "Finite vertex types encode the factors, indexed embeddings encode the matching, and comparing the signed expression to the glued graph number gives Equation Four.",
+      "definitions": "The target uses the degree based domination predicate, its attained minimum cardinality, the identified graph, external neighbor sets on each side, and their incidence sum.",
+      "hypotheses": "Every clique size of at least two, both finite connected simple graphs of order at least that size plus one, and all enumerated cliques in the corresponding graphs.",
+      "reviewer": "site-review-RCfGng1qIyKVUsDmX79smnQzqlMa4U3yRw4lAb7F86s",
+      "scope": "The target settles the explicitly posed validity subquestion. The preceding best possible bound request and the subsequent tightness discussion are recorded at their own journal locations.",
+      "source_statement": "Page 202 of the journal article asks, in the final sentence of Problem One, whether Equation Four always holds for the described clique gluing."
+    },
+    "dependencies": "The frozen file imports Mathlib and contains the graph and domination definitions it uses. The separately pinned Trureturing result is the cited positive proof and matches the target definitions and binder order.",
+    "domains": "The clique size and cardinalities are natural numbers. The final inequality uses integers. The graph carriers are finite and the gluing uses an indexed identification.",
+    "nonvacuity": "For every allowed clique size take two complete simple graphs on one extra vertex. Each graph is connected and admits the required indexed clique. The full vertex set witnesses a feasible strong dominating set in every graph considered.",
+    "preparer": "site-publication-ee0c82d831eaba778d850d33f987285a19939805",
+    "reviewer": "site-review-RCfGng1qIyKVUsDmX79smnQzqlMa4U3yRw4lAb7F86s",
+    "source_sha256": "8158572567aaeb7c1d03d5e96a598509e2e59d91bedc11f9b664254f9f76b8d7",
+    "target_digest": "3c19934500e7d9a1fa1a39213bbba1af173f9c4865f518083f89adaa0edef786"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Saeid Alikhani",
+      "Nima Ghanbari",
+      "Michael A. Henning"
+    ],
+    "locator": "Quaestiones Mathematicae, Page 202, Problem One, Equation Four",
+    "path": "README.md",
+    "prior_credit": "Alikhani, Ghanbari and Henning pose the general inequality in Problem One and establish the edge-gluing case in Theorem Three of the journal article.",
+    "revision": "ee0c82d831eaba778d850d33f987285a19939805",
+    "sha256": "8158572567aaeb7c1d03d5e96a598509e2e59d91bedc11f9b664254f9f76b8d7"
+  },
+  "source_digest": "8158572567aaeb7c1d03d5e96a598509e2e59d91bedc11f9b664254f9f76b8d7",
+  "sources": {
+    "README.md": {
+      "sha256": "8158572567aaeb7c1d03d5e96a598509e2e59d91bedc11f9b664254f9f76b8d7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\ndef CliqueGluingStrongDominationLowerBound.IsStrongDominatingSet\n    {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (D : Finset V) : Prop :=\n  ∀ x, x ∉ D → ∃ y ∈ D, G.Adj x y ∧ G.degree x ≤ G.degree y\n\nnoncomputable def CliqueGluingStrongDominationLowerBound.strongDominationNumber\n    {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] : ℕ :=\n  sInf {k | ∃ D : Finset V,\n    CliqueGluingStrongDominationLowerBound.IsStrongDominatingSet G D ∧ D.card = k}\n\nnoncomputable def CliqueGluingStrongDominationLowerBound.embedRight\n    {r : ℕ} {V1 V2 : Type*} [DecidableEq V2] (A : Fin r ↪ V1) (B : Fin r ↪ V2)\n    (w : V2) : (V1 ⊕ {w : V2 // w ∉ Set.range B}) :=\n  if h : w ∈ Set.range B then .inl (A (B.invOfMemRange ⟨w, h⟩)) else .inr ⟨w, h⟩\n\nnoncomputable def CliqueGluingStrongDominationLowerBound.glue\n    {r : ℕ} {V1 V2 : Type*} [DecidableEq V2] (G1 : SimpleGraph V1) (G2 : SimpleGraph V2)\n    (A : Fin r ↪ V1) (B : Fin r ↪ V2) : SimpleGraph ((V1 ⊕ {w : V2 // w ∉ Set.range B})) :=\n  SimpleGraph.fromRel fun p q =>\n    (∃ a b, p = .inl a ∧ q = .inl b ∧ G1.Adj a b) ∨\n      (∃ a b, p = CliqueGluingStrongDominationLowerBound.embedRight A B a ∧\n        q = CliqueGluingStrongDominationLowerBound.embedRight A B b ∧ G2.Adj a b)\n\ndef CliqueGluingStrongDominationLowerBound.X\n    {r : ℕ} {V1 : Type*} [Fintype V1] [DecidableEq V1] (G1 : SimpleGraph V1) [DecidableRel G1.Adj]\n    (A : Fin r ↪ V1) (i : Fin r) : Finset V1 :=\n  G1.neighborFinset (A i) \\ univ.map A\n\ndef CliqueGluingStrongDominationLowerBound.sigmaXY\n    {r : ℕ} {V1 V2 : Type*} [Fintype V1] [DecidableEq V1] [Fintype V2] [DecidableEq V2]\n    (G1 : SimpleGraph V1) [DecidableRel G1.Adj] (G2 : SimpleGraph V2) [DecidableRel G2.Adj]\n    (A : Fin r ↪ V1) (B : Fin r ↪ V2) : ℕ :=\n  ∑ i, (CliqueGluingStrongDominationLowerBound.X G1 A i).card +\n    ∑ i, (CliqueGluingStrongDominationLowerBound.X G2 B i).card\n\nopen Classical in\ndef target : Prop :=\n  ∀ (r : ℕ), 2 ≤ r →\n    ∀ (V1 V2 : Type) [Fintype V1] [DecidableEq V1] [Fintype V2] [DecidableEq V2]\n      (G1 : SimpleGraph V1) (G2 : SimpleGraph V2) (A : Fin r ↪ V1) (B : Fin r ↪ V2),\n      G1.Connected → G2.Connected → r + 1 ≤ Fintype.card V1 → r + 1 ≤ Fintype.card V2 →\n      G1.IsClique (Set.range A) → G2.IsClique (Set.range B) →\n      (CliqueGluingStrongDominationLowerBound.strongDominationNumber G1 : ℤ) +\n          CliqueGluingStrongDominationLowerBound.strongDominationNumber G2 -\n          1 - CliqueGluingStrongDominationLowerBound.sigmaXY G1 G2 A B ≤\n        CliqueGluingStrongDominationLowerBound.strongDominationNumber\n          (CliqueGluingStrongDominationLowerBound.glue G1 G2 A B)\n\ndef wishpool_target_prop : Prop := target\n",
+    "state": "preparing",
+    "target_digest": "3c19934500e7d9a1fa1a39213bbba1af173f9c4865f518083f89adaa0edef786"
+  },
+  "target_id": "proposition"
+}
